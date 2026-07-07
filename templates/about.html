@@ -1,0 +1,616 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+<style>
+
+/* ==========================================
+   ABOUT PAGE
+========================================== */
+
+.about-page{
+    width:100%;
+    min-height:100vh;
+    background:#0B1220;
+    padding:60px 5%;
+}
+
+
+/* ==========================================
+   ABOUT HERO
+========================================== */
+
+.about-hero{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.about-hero h1{
+    color:#D4AF37;
+    font-size:55px;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.about-hero p{
+    color:#CBD5E1;
+    font-size:20px;
+    line-height:1.8;
+}
+
+
+/* ==========================================
+   STATISTICS SECTION
+========================================== */
+
+.stats-section{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    margin-bottom:60px;
+}
+
+.stat-card{
+    background:#111827;
+    padding:35px;
+    border-radius:18px;
+    text-align:center;
+    border:1px solid rgba(212,175,55,.30);
+    transition:.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 12px 25px rgba(212,175,55,.18);
+}
+
+.stat-card h2{
+    color:#D4AF37;
+    font-size:40px;
+    margin-bottom:12px;
+}
+
+.stat-card p{
+    color:#CBD5E1;
+    font-size:17px;
+}
+
+
+/* ==========================================
+   WHAT IS CAREERBRIDGE
+========================================== */
+
+.info-card{
+    background:#111827;
+    padding:40px;
+    border-radius:18px;
+    border:1px solid rgba(212,175,55,.30);
+    margin-bottom:60px;
+}
+
+.info-card h2{
+    color:#D4AF37;
+    text-align:center;
+    margin-bottom:20px;
+    font-size:34px;
+}
+
+.info-card p{
+    color:#CBD5E1;
+    text-align:center;
+    line-height:1.9;
+    font-size:17px;
+}
+
+
+/* ==========================================
+   MISSION & VISION
+========================================== */
+
+.mission-vision{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+    margin-bottom:60px;
+}
+
+.mv-card{
+    background:#111827;
+    padding:35px;
+    border-radius:18px;
+    border:1px solid rgba(212,175,55,.30);
+    transition:.3s;
+}
+
+.mv-card:hover{
+    transform:translateY(-8px);
+}
+
+.mv-card h2{
+    color:#D4AF37;
+    text-align:center;
+    margin-bottom:18px;
+}
+
+.mv-card p{
+    color:#CBD5E1;
+    line-height:1.8;
+    text-align:center;
+}
+
+
+/* ==========================================
+   KEY FEATURES
+========================================== */
+
+.key-features{
+    margin-bottom:60px;
+}
+
+.key-features h2{
+    text-align:center;
+    color:#D4AF37;
+    font-size:36px;
+    margin-bottom:35px;
+}
+
+.feature-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;
+}
+
+.feature-item{
+    background:#111827;
+    padding:22px;
+    border-radius:12px;
+    border-left:5px solid #D4AF37;
+    color:#CBD5E1;
+    font-size:17px;
+    transition:.3s;
+}
+
+.feature-item:hover{
+    transform:translateX(6px);
+}
+
+
+/* ==========================================
+   BENEFITS SECTION
+========================================== */
+
+.benefits-section{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+    margin-bottom:60px;
+}
+
+.benefit-card{
+    background:#111827;
+    padding:35px;
+    border-radius:18px;
+    border:1px solid rgba(212,175,55,.30);
+}
+
+.benefit-card h2{
+    color:#D4AF37;
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.benefit-card ul{
+    color:#CBD5E1;
+    padding-left:20px;
+}
+
+.benefit-card li{
+    margin-bottom:15px;
+    line-height:1.7;
+}
+
+
+/* ==========================================
+   REVIEW SECTION
+========================================== */
+
+.review-section{
+    margin-bottom:60px;
+}
+
+.review-section h2{
+    text-align:center;
+    color:#D4AF37;
+    font-size:36px;
+    margin-bottom:35px;
+}
+
+.reviews{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.review-card{
+    background:#111827;
+    padding:30px;
+    border-radius:18px;
+    border:1px solid rgba(212,175,55,.30);
+    transition:.3s;
+}
+
+.review-card:hover{
+    transform:translateY(-8px);
+}
+
+.stars{
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+.review-card p{
+    color:#CBD5E1;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+.review-card h4{
+    color:#D4AF37;
+}
+
+
+/* ==========================================
+   CALL TO ACTION
+========================================== */
+
+.cta-section{
+    text-align:center;
+    background:#111827;
+    padding:50px;
+    border-radius:20px;
+    border:1px solid rgba(212,175,55,.30);
+}
+
+.cta-section h2{
+    color:#D4AF37;
+    font-size:36px;
+    margin-bottom:15px;
+}
+
+.cta-section p{
+    color:#CBD5E1;
+    margin-bottom:30px;
+    font-size:17px;
+}
+
+.cta-section a{
+    display:inline-block;
+    padding:15px 35px;
+    background:#D4AF37;
+    color:#111827;
+    text-decoration:none;
+    border-radius:10px;
+    font-size:17px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.cta-section a:hover{
+    background:#f4c542;
+    transform:translateY(-3px);
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media(max-width:768px){
+
+    .about-page{
+        padding:40px 20px;
+    }
+
+    .about-hero h1{
+        font-size:40px;
+    }
+
+    .about-hero p{
+        font-size:17px;
+    }
+
+    .stats-section,
+    .mission-vision,
+    .feature-list,
+    .benefits-section,
+    .reviews{
+        grid-template-columns:1fr;
+    }
+
+    .cta-section{
+        padding:35px 25px;
+    }
+
+}
+
+@media(max-width:480px){
+
+    .about-hero h1{
+        font-size:32px;
+    }
+
+    .info-card,
+    .mv-card,
+    .benefit-card,
+    .review-card,
+    .cta-section{
+        padding:25px 20px;
+    }
+
+    .cta-section h2{
+        font-size:28px;
+    }
+
+}
+
+</style>
+
+<div class="about-page">
+
+    <!-- Hero Section -->
+
+    <div class="about-hero">
+
+        <h1>About CareerBridge</h1>
+
+        <p>
+            Bridging the Gap Between Students and Career Opportunities
+        </p>
+
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="stats-section">
+
+        <div class="stat-card">
+            <h2>5000+</h2>
+            <p>Students Registered</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>200+</h2>
+            <p>Recruiting Companies</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>95%</h2>
+            <p>Placement Success Rate</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>1000+</h2>
+            <p>Jobs Posted</p>
+        </div>
+
+    </div>
+
+    <!-- What is CareerBridge -->
+
+    <div class="info-card">
+
+        <h2>What is CareerBridge?</h2>
+
+        <p>
+            CareerBridge is a smart Placement Management System designed
+            for colleges, universities, students and recruiters. It
+            streamlines student registrations, resume management,
+            eligibility verification, job applications, placement
+            tracking and recruitment processes through a single platform.
+        </p>
+
+    </div>
+
+    <!-- Mission & Vision -->
+
+    <div class="mission-vision">
+
+        <div class="mv-card">
+
+            <h2>Our Mission</h2>
+
+            <p>
+                To empower students by providing a transparent,
+                efficient and technology-driven placement ecosystem
+                that connects talent with opportunities.
+            </p>
+
+        </div>
+
+        <div class="mv-card">
+
+            <h2>Our Vision</h2>
+
+            <p>
+                To become the most trusted placement platform,
+                helping students build successful careers and
+                enabling organizations to discover exceptional talent.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Key Features -->
+
+    <div class="key-features">
+
+        <h2>Key Features</h2>
+
+        <div class="feature-list">
+
+            <div class="feature-item">
+                ✔ Student Registration & Profiles
+            </div>
+
+            <div class="feature-item">
+                ✔ Resume Upload & Management
+            </div>
+
+            <div class="feature-item">
+                ✔ Company Registration
+            </div>
+
+            <div class="feature-item">
+                ✔ Job Posting & Applications
+            </div>
+
+            <div class="feature-item">
+                ✔ Eligibility Checking
+            </div>
+
+            <div class="feature-item">
+                ✔ Placement Reports & Analytics
+            </div>
+
+            <div class="feature-item">
+                ✔ Secure Authentication System
+            </div>
+
+            <div class="feature-item">
+                ✔ Student Dashboard
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Benefits -->
+
+    <div class="benefits-section">
+
+        <div class="benefit-card">
+
+            <h2>Benefits for Students</h2>
+
+            <ul>
+
+                <li>Create Professional Profiles</li>
+
+                <li>Upload and Manage Resumes</li>
+
+                <li>Apply for Jobs Easily</li>
+
+                <li>Track Placement Status</li>
+
+                <li>Receive Placement Notifications</li>
+
+                <li>Improve Career Opportunities</li>
+
+            </ul>
+
+        </div>
+
+        <div class="benefit-card">
+
+            <h2>Benefits for Companies</h2>
+
+            <ul>
+
+                <li>Access Verified Student Profiles</li>
+
+                <li>Post Jobs and Internships</li>
+
+                <li>Automated Eligibility Screening</li>
+
+                <li>Faster Recruitment Process</li>
+
+                <li>Placement Analytics & Reports</li>
+
+                <li>Direct College Collaboration</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Reviews -->
+
+    <div class="review-section">
+
+        <h2>Student Reviews & Ratings</h2>
+
+        <div class="reviews">
+
+            <div class="review-card">
+
+                <div class="stars">
+                    ⭐⭐⭐⭐⭐
+                </div>
+
+                <p>
+                    CareerBridge helped me secure my dream job.
+                    The portal is simple, fast and reliable.
+                </p>
+
+                <h4>- MCA Student</h4>
+
+            </div>
+
+            <div class="review-card">
+
+                <div class="stars">
+                    ⭐⭐⭐⭐⭐
+                </div>
+
+                <p>
+                    Excellent placement management system.
+                    Resume upload and application tracking
+                    are very useful.
+                </p>
+
+                <h4>- B.Tech Student</h4>
+
+            </div>
+
+            <div class="review-card">
+
+                <div class="stars">
+                    ⭐⭐⭐⭐☆
+                </div>
+
+                <p>
+                    Great experience using CareerBridge.
+                    The platform made placement activities
+                    much easier.
+                </p>
+
+                <h4>- MBA Student</h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CTA -->
+
+    <div class="cta-section">
+
+        <h2>Start Your Career Journey Today</h2>
+
+        <p>
+            Join thousands of students and recruiters using CareerBridge.
+        </p>
+
+        <a href="{% url 'home' %}">
+            Go To Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

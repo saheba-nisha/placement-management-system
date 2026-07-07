@@ -1,0 +1,414 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+<style>
+
+/* ==========================================
+   DASHBOARD
+========================================== */
+
+.dashboard{
+    display:flex;
+    min-height:100vh;
+    background:#0B1220;
+}
+
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar{
+    width:280px;
+    background:#111827;
+    padding:25px;
+    border-right:1px solid rgba(212,175,55,.3);
+}
+
+.sidebar h2{
+    color:#D4AF37;
+    text-align:center;
+    font-size:28px;
+    margin-bottom:30px;
+}
+
+
+/* ==========================================
+   PROFILE PROGRESS
+========================================== */
+
+.profile-progress{
+    margin-bottom:30px;
+}
+
+.profile-progress p{
+    color:#ffffff;
+    margin-bottom:10px;
+    font-size:15px;
+}
+
+.progress-bar{
+    width:100%;
+    height:22px;
+    background:#1A2440;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress{
+    width:90%;
+    height:100%;
+    background:#D4AF37;
+    color:#111827;
+    font-size:13px;
+    font-weight:600;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+
+/* ==========================================
+   SIDEBAR MENU
+========================================== */
+
+.sidebar ul{
+    list-style:none;
+    padding:0;
+}
+
+.sidebar ul li{
+    margin-bottom:12px;
+}
+
+.sidebar ul li a{
+    display:block;
+    text-decoration:none;
+    color:#ffffff;
+    background:#1A2440;
+    padding:14px 18px;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.sidebar ul li a:hover{
+    background:#D4AF37;
+    color:#111827;
+}
+
+
+/* ==========================================
+   DASHBOARD CONTENT
+========================================== */
+
+.dashboard-content{
+    flex:1;
+    padding:35px;
+}
+
+.dashboard-content h1{
+    color:#D4AF37;
+    font-size:38px;
+    margin-bottom:35px;
+}
+
+
+/* ==========================================
+   STATISTICS
+========================================== */
+
+.stats-container{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:35px;
+}
+
+.stat-card{
+    background:#111827;
+    padding:30px;
+    border-radius:18px;
+    text-align:center;
+    border:1px solid rgba(212,175,55,.3);
+    transition:.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 10px 25px rgba(212,175,55,.20);
+}
+
+.stat-card h2{
+    color:#D4AF37;
+    font-size:36px;
+    margin-bottom:10px;
+}
+
+.stat-card p{
+    color:#CBD5E1;
+}
+
+
+/* ==========================================
+   NOTIFICATION BOX
+========================================== */
+
+.notification-box{
+    background:#111827;
+    padding:30px;
+    border-radius:20px;
+    border:1px solid rgba(212,175,55,.3);
+}
+
+
+/* ==========================================
+   NOTIFICATION HEADER
+========================================== */
+
+.notification-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.notification-header h2{
+    color:#D4AF37;
+    font-size:28px;
+}
+
+.notification-badge{
+    background:#D4AF37;
+    color:#111827;
+    padding:6px 14px;
+    border-radius:30px;
+    font-weight:600;
+    font-size:14px;
+}
+
+
+/* ==========================================
+   NOTIFICATION ITEM
+========================================== */
+
+.notification-item{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    background:#1A2440;
+    padding:18px;
+    border-radius:12px;
+    margin-bottom:15px;
+}
+
+.notification-item:last-child{
+    margin-bottom:0;
+}
+
+
+/* ==========================================
+   ICON
+========================================== */
+
+.icon{
+    width:55px;
+    height:55px;
+    background:#0B1220;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:24px;
+}
+
+
+/* ==========================================
+   TEXT
+========================================== */
+
+.text h4{
+    color:#ffffff;
+    margin-bottom:5px;
+    font-size:18px;
+}
+
+.text p{
+    color:#CBD5E1;
+    font-size:15px;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:992px){
+
+    .dashboard{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+    }
+
+    .stats-container{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:768px){
+
+    .dashboard-content{
+        padding:20px;
+    }
+
+    .stats-container{
+        grid-template-columns:1fr;
+    }
+
+    .notification-header{
+        flex-direction:column;
+        gap:15px;
+        align-items:flex-start;
+    }
+
+    .notification-item{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+}
+
+@media(max-width:480px){
+
+    .dashboard-content h1{
+        font-size:28px;
+    }
+
+    .sidebar h2{
+        font-size:24px;
+    }
+
+}
+
+</style>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>Student Dashboard</h2>
+
+        <div class="profile-progress">
+            <p>Profile Completion</p>
+            <div class="progress-bar">
+                <div class="progress">90%</div>
+            </div>
+        </div>
+
+        <ul>
+            <li><a href="#">🏠 Dashboard</a></li>
+            <li><a href="{% url 'profile' %}">👤 My Profile</a></li>
+            <li><a href="{% url 'upload_resume' %}">📄 Upload Resume</a></li>
+           <li><a href="{% url 'jobs' %}">💼 Eligible Jobs</a></li>
+            <li><a href="{% url 'applied_jobs' %}">✅ Applied Jobs</a></li>
+            <li><a href="{% url 'placement_status' %}">📊 Placement Status</a></li>
+            <li><a href="{% url 'logout' %}">🚪 Logout</a></li>
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="dashboard-content">
+
+        <h1>Welcome Back Student 👋</h1>
+
+        <!-- Statistics -->
+
+        <div class="stats-container">
+
+            <div class="stat-card">
+                <h2>25</h2>
+                <p>Available Jobs</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>5</h2>
+                <p>Applied Jobs</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>12</h2>
+                <p>Companies</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>90%</h2>
+                <p>Profile Complete</p>
+            </div>
+
+        </div>
+
+        <!-- Notifications -->
+
+        <<div class="notification-box">
+
+    <div class="notification-header">
+
+        <h2>📢 Recent Notifications</h2>
+
+        <span class="notification-badge">
+            3 New
+        </span>
+
+    </div>
+
+    <div class="notification-item">
+
+        <div class="icon">🔔</div>
+
+        <div class="text">
+            <h4>TCS Recruitment Drive</h4>
+            <p>Registration open until 25 June 2026</p>
+        </div>
+
+    </div>
+
+    <div class="notification-item">
+
+        <div class="icon">💼</div>
+
+        <div class="text">
+            <h4>Infosys Hiring Freshers</h4>
+            <p>Apply now for 2026 batch placements</p>
+        </div>
+
+    </div>
+
+    <div class="notification-item">
+
+        <div class="icon">🎓</div>
+
+        <div class="text">
+            <h4>Wipro Internship Program</h4>
+            <p>Summer internship applications started</p>
+        </div>
+
+    </div>
+
+</div>
+
+    </div>
+    
+
+</div>
+
+
+{% endblock %}

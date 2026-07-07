@@ -1,0 +1,231 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+/* ==========================================
+   COMPANY PAGE
+========================================== */
+
+.company-page{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:60px 20px;
+    background:#0B1220;
+}
+
+
+/* ==========================================
+   REGISTER CARD
+========================================== */
+
+.register-card{
+    width:100%;
+    max-width:600px;
+    background:#111827;
+    padding:40px;
+    border-radius:20px;
+    border:1px solid rgba(212,175,55,.35);
+    box-shadow:0 12px 30px rgba(0,0,0,.35);
+}
+
+
+/* ==========================================
+   REGISTER HEADER
+========================================== */
+
+.register-header{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.register-header h2{
+    color:#D4AF37;
+    font-size:34px;
+    font-weight:700;
+    margin-bottom:12px;
+}
+
+.register-header p{
+    color:#CBD5E1;
+    font-size:16px;
+    line-height:1.8;
+}
+
+
+/* ==========================================
+   FORM
+========================================== */
+
+.register-card form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+
+/* ==========================================
+   INPUT GROUP
+========================================== */
+
+.input-group{
+    width:100%;
+}
+
+
+/* ==========================================
+   INPUT FIELDS
+========================================== */
+
+.input-group input{
+    width:100%;
+    padding:16px 18px;
+    background:#1A2440;
+    border:1px solid rgba(212,175,55,.25);
+    border-radius:10px;
+    color:#ffffff;
+    font-size:16px;
+    box-sizing:border-box;
+    transition:.3s;
+}
+
+.input-group input::placeholder{
+    color:#94A3B8;
+}
+
+.input-group input:focus{
+    outline:none;
+    border-color:#D4AF37;
+    box-shadow:0 0 10px rgba(212,175,55,.25);
+}
+
+
+/* ==========================================
+   REGISTER BUTTON
+========================================== */
+
+.register-btn{
+    width:100%;
+    padding:16px;
+    margin-top:10px;
+    background:#D4AF37;
+    color:#111827;
+    border:none;
+    border-radius:10px;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.register-btn:hover{
+    background:#f4c542;
+    transform:translateY(-3px);
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media(max-width:768px){
+
+    .company-page{
+        padding:40px 15px;
+    }
+
+    .register-card{
+        padding:30px 25px;
+    }
+
+    .register-header h2{
+        font-size:28px;
+    }
+
+    .register-header p{
+        font-size:15px;
+    }
+
+}
+
+@media(max-width:480px){
+
+    .register-card{
+        padding:25px 20px;
+    }
+
+    .register-header h2{
+        font-size:24px;
+    }
+
+    .input-group input{
+        padding:14px 16px;
+        font-size:15px;
+    }
+
+    .register-btn{
+        padding:14px;
+        font-size:16px;
+    }
+
+}
+
+</style>
+
+<div class="company-page">
+
+    <div class="register-card" style="margin:50px auto; width:600px;">
+
+        <div class="register-header">
+
+            <h2>🏢 Company Registration</h2>
+
+            <p>
+                Join CareerBridge and recruit talented students
+                from top colleges.
+            </p>
+
+        </div>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="input-group">
+                <input type="text" name="company_name" placeholder="Company Name">
+            </div>
+
+            <div class="input-group">
+                <input type="email" name="email" placeholder="Company Email">
+            </div>
+
+            <div class="input-group">
+                <input type="text" name="phone" placeholder="Phone Number">
+            </div>
+
+            <div class="input-group">
+                <input type="text" name="location" placeholder="Company Location">
+            </div>
+
+            <div class="input-group">
+                <input type="url" name="website" placeholder="Company Website">
+            </div>
+
+            <div class="input-group">
+                <input type="password" name="password" placeholder="Password">
+            </div>
+
+            <button type="submit" class="register-btn">
+                Register Company
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

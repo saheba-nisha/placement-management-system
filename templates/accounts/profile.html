@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+    
+ body {
+        background:#0B0F19;
+        font-family: 'Poppins',sans-serif;
+    }
+
+.profile-container{
+    width:90%;
+    max-width:900px;
+    margin:40px auto;
+}
+
+.profile-card{
+    background:#111827;
+    border:1px solid #D4AF37;
+    border-radius:20px;
+    padding:30px;
+}
+
+.profile-title{
+    text-align:center;
+    color:#D4AF37;
+    margin-bottom:30px;
+}
+
+.profile-info{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.info-box{
+    background:#1A2440;
+    padding:15px;
+    border-radius:10px;
+}
+
+.info-label{
+    color:#D4AF37;
+    font-weight:600;
+    margin-bottom:5px;
+}
+
+.info-value{
+    color:white;
+}
+
+.profile-btn{
+    display:block;
+    width:250px;
+    margin:30px auto 0;
+    text-align:center;
+    background:#D4AF37;
+    color:black;
+    text-decoration:none;
+    padding:12px;
+    border-radius:10px;
+    font-weight:600;
+}
+
+.profile-btn:hover{
+    background:#f4c542;
+}
+
+</style>
+
+<div class="profile-container">
+
+    <div class="profile-card">
+
+        <h2 class="profile-title">
+            👤 Student Profile
+        </h2>
+
+        <div class="profile-info">
+
+            <div class="info-box">
+                <div class="info-label">Name</div>
+                <div class="info-value">{{ student.full_name }}</div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-label">Branch</div>
+                <div class="info-value">{{ student.branch }}</div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-label">CGPA</div>
+                <div class="info-value">{{ student.cgpa }}</div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-label">Skills</div>
+                <div class="info-value">{{ student.skills }}</div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-label">Email</div>
+                <div class="info-value">{{ student.email }}</div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-label">Phone</div>
+                <div class="info-value">{{ student.phone }}</div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-label">Address</div>
+                <div class="info-value">{{ student.address }}</div>
+            </div>
+
+        </div>
+
+        <a href="#" class="profile-btn">
+            Update Profile
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

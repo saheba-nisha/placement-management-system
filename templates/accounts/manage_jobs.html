@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+
+body {
+        background:#0B0F19;
+        font-family: 'Poppins',sans-serif;
+    }
+
+    /* Common Page Container */
+
+.page-container{
+    width:90%;
+    margin:40px auto;
+}
+
+/* Page Heading */
+
+.page-title{
+    text-align:center;
+    color:#D4AF37;
+    margin-bottom:30px;
+    font-size:32px;
+}
+
+/* Table Design */
+
+.custom-table{
+    width:100%;
+    border-collapse:collapse;
+    background:#111827;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.custom-table th{
+    background:#D4AF37;
+    color:black;
+    padding:15px;
+    text-align:center;
+}
+
+.custom-table td{
+    color:white;
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #2D3748;
+}
+
+.custom-table tr:hover{
+    background:#1A2440;
+}
+
+/* Action Buttons */
+
+.action-btn{
+    display:inline-block;
+    padding:8px 15px;
+    margin:3px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* Shortlist */
+
+.shortlist-btn{
+    background:#3498db;
+    color:white;
+}
+
+/* Select */
+
+.select-btn{
+    background:#27ae60;
+    color:white;
+}
+
+/* Reject */
+
+.reject-btn{
+    background:#e74c3c;
+    color:white;
+}
+
+/* Edit */
+
+.edit-btn{
+    background:#f39c12;
+    color:black;
+}
+
+/* Delete */
+
+.delete-btn{
+    background:#e74c3c;
+    color:white;
+}
+
+/* Status Badges */
+
+.status{
+    padding:8px 15px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+.applied{
+    background:#3498db;
+    color:white;
+}
+
+.shortlisted{
+    background:#f39c12;
+    color:black;
+}
+
+.selected{
+    background:#27ae60;
+    color:white;
+}
+
+.rejected{
+    background:#e74c3c;
+    color:white;
+}
+</style>
+
+<div class="page-container">
+
+    <h2 class="page-title">
+        Manage Jobs
+    </h2>
+
+    <table class="custom-table">
+
+        <tr>
+            <th>Job Title</th>
+            <th>Company</th>
+            <th>Salary</th>
+            <th>Action</th>
+        </tr>
+
+        {% for job in jobs %}
+
+        <tr>
+
+            <td>{{ job.job_title }}</td>
+
+            <td>{{ job.company_name }}</td>
+
+            <td>{{ job.salary }}</td>
+
+            <td>
+
+                <a href="#" class="action-btn edit-btn">
+                    Edit
+                </a>
+
+                <a href="#" class="action-btn delete-btn">
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+{% endblock %}

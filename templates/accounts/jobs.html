@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+    
+ body {
+        background:#0B0F19;
+        font-family: 'Poppins',sans-serif;
+    }
+
+.jobs-container{
+    max-width:1200px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.jobs-title{
+    text-align:center;
+    color:#D4AF37;
+    margin-bottom:30px;
+}
+
+.job-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+}
+
+.job-card{
+    background:#111827;
+    border:1px solid #D4AF37;
+    border-radius:15px;
+    padding:25px;
+    color:white;
+}
+
+.job-card h3{
+    color:#D4AF37;
+    margin-bottom:15px;
+}
+
+.job-card p{
+    margin:8px 0;
+}
+
+.apply-btn{
+    display:block;
+    text-align:center;
+    margin-top:15px;
+    padding:12px;
+    background:#D4AF37;
+    color:black;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:600;
+}
+
+.apply-btn:hover{
+    background:#f4c542;
+}
+
+</style>
+
+<div class="jobs-container">
+
+    <h1 class="jobs-title">
+        💼 Available Jobs
+    </h1>
+
+    <div class="job-grid">
+
+        {% for job in jobs %}
+
+        <div class="job-card">
+
+            <h3>{{ job.job_title }}</h3>
+
+            <p><strong>Company:</strong> {{ job.company_name }}</p>
+
+            <p><strong>Location:</strong> {{ job.location }}</p>
+
+            <p><strong>Salary:</strong> {{ job.salary }}</p>
+
+            <p><strong>Eligibility:</strong> {{ job.eligibility }}</p>
+
+            <p><strong>Last Date:</strong> {{ job.last_date }}</p>
+
+            <p>{{ job.description }}</p>
+
+          <a href="{% url 'applied_job' job.id %}" class="apply-btn">
+    Apply Now
+</a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

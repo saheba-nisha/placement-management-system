@@ -1,0 +1,30 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home, name='home'),
+    path('student-register/',views.student_register,name='student_register'),
+    path('login/',views.login_view,name='login'),
+    path('forgot-password/',views.forgot_password,name='forgot_password'),
+    path('logout/',views.logout_view,name='logout'),
+    path('about/',views.about,name='about'),
+    path('company-register/',views.company_register,name='company_register'),
+    path("dashboard/",views.dashboard,name="dashboard"),
+    path('profile/', views.profile, name='profile'),
+    path('upload-resume/',views.upload_resume,name='upload_resume'),
+    path('jobs/', views.jobs, name='jobs'),
+    path('placement-status/',views.placement_status,name='placement_status'),
+    path('company-dashboard/',views.company_dashboard,name='company_dashboard'),
+    path('company-login/',views.company_login,name='company_login'),
+    path('company-logout/',views.company_logout,name='company_logout'),
+    path('post-job/',views.post_job,name='post_job'),
+    path('applicants/',views.applicants,name='applicants'),
+    path('manage-jobs/', views.manage_jobs, name='manage_jobs'),
+    path('shortlist/<int:app_id>/',views.shortlist_student,name='shortlist_student'),
+    path('reject/<int:app_id>/',views.reject_student,name='reject_student'),
+    path('select/<int:app_id>/',views.select_student,name='select_student'),
+    path('reports/',views.reports,name='reports'),
+    path('apply/<int:id>/', views.applied_job, name='applied_job'),
+    path('applied-jobs/', views.applied_jobs, name='applied_jobs'),
+    path('contact/', views.contact, name='contact'),
+]

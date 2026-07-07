@@ -1,0 +1,253 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+/* ==========================================
+   LOGIN SECTION
+========================================== */
+
+.login-section{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:60px 20px;
+    background:#0B1220;
+}
+
+
+/* ==========================================
+   LOGIN CONTAINER
+========================================== */
+
+.login-container{
+    width:100%;
+    max-width:450px;
+    background:#111827;
+    padding:45px;
+    border-radius:20px;
+    border:1px solid rgba(212,175,55,.35);
+    box-shadow:0 12px 30px rgba(0,0,0,.35);
+}
+
+
+/* ==========================================
+   LOGIN TITLE
+========================================== */
+
+.login-container h2{
+    text-align:center;
+    color:#D4AF37;
+    font-size:36px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+
+/* ==========================================
+   LOGIN DESCRIPTION
+========================================== */
+
+.login-container p{
+    text-align:center;
+    color:#CBD5E1;
+    font-size:16px;
+    margin-bottom:35px;
+    line-height:1.6;
+}
+
+
+/* ==========================================
+   LOGIN FORM
+========================================== */
+
+.login-container form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+
+/* ==========================================
+   INPUT GROUP
+========================================== */
+
+.input-group{
+    width:100%;
+}
+
+
+/* ==========================================
+   INPUT FIELD
+========================================== */
+
+.input-group input{
+    width:100%;
+    padding:16px 18px;
+    background:#1A2440;
+    border:1px solid rgba(212,175,55,.25);
+    border-radius:10px;
+    color:#ffffff;
+    font-size:16px;
+    box-sizing:border-box;
+    transition:.3s;
+}
+
+.input-group input::placeholder{
+    color:#94A3B8;
+}
+
+.input-group input:focus{
+    outline:none;
+    border-color:#D4AF37;
+    box-shadow:0 0 10px rgba(212,175,55,.25);
+}
+
+
+/* ==========================================
+   LOGIN BUTTON
+========================================== */
+
+.login-submit{
+    width:100%;
+    padding:16px;
+    background:#D4AF37;
+    color:#111827;
+    border:none;
+    border-radius:10px;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.login-submit:hover{
+    background:#f4c542;
+    transform:translateY(-3px);
+}
+
+
+/* ==========================================
+   EXTRA LINKS
+========================================== */
+
+.extra-links{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:25px;
+}
+
+.extra-links a{
+    text-decoration:none;
+    color:#D4AF37;
+    font-size:15px;
+    transition:.3s;
+}
+
+.extra-links a:hover{
+    color:#f4c542;
+    text-decoration:underline;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media(max-width:768px){
+
+    .login-section{
+        padding:40px 15px;
+    }
+
+    .login-container{
+        padding:35px 25px;
+    }
+
+    .login-container h2{
+        font-size:30px;
+    }
+
+    .login-container p{
+        font-size:15px;
+    }
+
+}
+
+@media(max-width:480px){
+
+    .login-container{
+        padding:25px 20px;
+    }
+
+    .login-container h2{
+        font-size:26px;
+    }
+
+    .extra-links{
+        flex-direction:column;
+        gap:12px;
+    }
+
+    .input-group input{
+        padding:14px 16px;
+        font-size:15px;
+    }
+
+    .login-submit{
+        padding:14px;
+        font-size:16px;
+    }
+
+}
+
+
+
+</style>
+
+<section class="login-section">
+
+    <div class="login-container">
+
+        <h2>Welcome Back</h2>
+
+        <p>Login to your CareerBridge Account</p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="input-group">
+        <input type="email"
+               name="email"
+               placeholder="Email Address"
+               required>
+    </div>
+
+
+            <div class="input-group">
+                <input type="password"
+                       name="password"
+                       placeholder="Password"
+                       required>
+            </div>
+
+            <button type="submit" class="login-submit">
+                Login
+            </button>
+
+        </form>
+
+        <div class="extra-links">
+            <a href="{% url 'forgot_password' %}">Forgot Password?</a>
+            <a href="{% url 'student_register' %}">Create Account</a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

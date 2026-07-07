@@ -1,0 +1,259 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+/* PAGE HEADER */
+
+ body {
+        background:#0B0F19;
+        font-family: 'Poppins',sans-serif;
+    }
+/* ==========================================
+   CONTACT PAGE
+========================================== */
+
+.contact-page{
+    width:100%;
+    min-height:100vh;
+    background:#0B1220;
+    padding:60px 5%;
+}
+
+
+/* ==========================================
+   CONTACT HEADER
+========================================== */
+
+.contact-header{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.contact-header h1{
+    color:#D4AF37;
+    font-size:50px;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.contact-header p{
+    color:#CBD5E1;
+    font-size:18px;
+}
+
+
+/* ==========================================
+   CONTACT GRID
+========================================== */
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:35px;
+    max-width:1200px;
+    margin:auto;
+}
+
+
+/* ==========================================
+   CARD
+========================================== */
+
+.card{
+    background:#111827;
+    padding:35px;
+    border-radius:18px;
+    border:1px solid rgba(212,175,55,.30);
+    box-shadow:0 10px 25px rgba(0,0,0,.30);
+}
+
+
+/* ==========================================
+   CONTACT FORM
+========================================== */
+
+.card form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+
+/* ==========================================
+   INPUT FIELDS
+========================================== */
+
+.card form input,
+.card form textarea{
+    width:100%;
+    padding:16px 18px;
+    background:#1A2440;
+    border:1px solid rgba(212,175,55,.25);
+    border-radius:10px;
+    color:#ffffff;
+    font-size:16px;
+    box-sizing:border-box;
+    transition:.3s;
+}
+
+.card form textarea{
+    resize:none;
+}
+
+.card form input::placeholder,
+.card form textarea::placeholder{
+    color:#94A3B8;
+}
+
+.card form input:focus,
+.card form textarea:focus{
+    outline:none;
+    border-color:#D4AF37;
+    box-shadow:0 0 10px rgba(212,175,55,.25);
+}
+
+
+/* ==========================================
+   SUBMIT BUTTON
+========================================== */
+
+.card form button{
+    padding:16px;
+    background:#D4AF37;
+    color:#111827;
+    border:none;
+    border-radius:10px;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.card form button:hover{
+    background:#f4c542;
+    transform:translateY(-3px);
+}
+
+
+/* ==========================================
+   CONTACT INFORMATION
+========================================== */
+
+.info-title{
+    color:#D4AF37;
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:25px;
+}
+
+.info-item{
+    color:#CBD5E1;
+    font-size:17px;
+    margin-bottom:18px;
+    line-height:1.8;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media(max-width:768px){
+
+    .contact-page{
+        padding:40px 20px;
+    }
+
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .contact-header h1{
+        font-size:38px;
+    }
+
+    .contact-header p{
+        font-size:16px;
+    }
+
+    .card{
+        padding:25px;
+    }
+
+}
+
+@media(max-width:480px){
+
+    .contact-header h1{
+        font-size:30px;
+    }
+
+    .card{
+        padding:20px;
+    }
+
+    .card form input,
+    .card form textarea{
+        padding:14px 16px;
+        font-size:15px;
+    }
+
+    .card form button{
+        padding:14px;
+        font-size:16px;
+    }
+
+    .info-title{
+        font-size:24px;
+    }
+
+    .info-item{
+        font-size:15px;
+    }
+
+}
+</style>
+
+<div class="contact-header">
+    <h1>Contact Us 📩</h1>
+    <p>We are always here to help you ✨</p>
+</div>
+
+<div class="contact-grid">
+
+    <!-- CONTACT FORM -->
+    <div class="card">
+         <form method="POST">
+                {% csrf_token %}
+
+                <input type="text" name="name" placeholder="Your Name" required>
+
+                <input type="email" name="email" placeholder="Your Email" required>
+
+                <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+
+
+    <!-- CONTACT INFO -->
+    <div class="card">
+        <div class="info-title">Get in Touch</div>
+
+        <div class="info-item">📍 Bangalore, Karnataka, India</div>
+        <div class="info-item">📧 support@careerbridge.com</div>
+        <div class="info-item">📞 +91 98765 43210</div>
+        <div class="info-item">⏰ Mon - Sat (9 AM - 6 PM)</div>
+
+        <hr style="border:1px solid rgba(212,175,55,0.2);margin:15px 0;">
+
+        <div class="info-item">
+            💡 We usually respond within 24 hours
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

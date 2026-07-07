@@ -1,0 +1,228 @@
+<style>
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.navbar{
+    width:100%;
+    background:#111827;
+    padding:15px 0;
+    box-shadow:0 2px 10px rgba(0,0,0,.2);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+
+/* ==========================================
+   CONTAINER
+========================================== */
+
+.container{
+    width:90%;
+    max-width:1400px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+
+/* ==========================================
+   LOGO
+========================================== */
+
+.logo a{
+    text-decoration:none;
+    color:#D4AF37;
+    font-size:30px;
+    font-weight:700;
+    letter-spacing:1px;
+    transition:.3s;
+}
+
+.logo a:hover{
+    color:#f4c542;
+}
+
+
+/* ==========================================
+   NAVIGATION LINKS
+========================================== */
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:30px;
+    list-style:none;
+}
+
+.nav-links li{
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#ffffff;
+    font-size:16px;
+    font-weight:500;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#D4AF37;
+}
+
+
+/* ==========================================
+   NAVIGATION BUTTONS
+========================================== */
+
+.nav-buttons{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.nav-btn{
+    text-decoration:none;
+    padding:10px 22px;
+    border-radius:8px;
+    font-size:15px;
+    font-weight:600;
+    transition:.3s;
+}
+
+
+/* ==========================================
+   STUDENT & COMPANY LOGIN BUTTON
+========================================== */
+
+.dashboard-btn{
+    background:#D4AF37;
+    color:#111827;
+    border:2px solid #D4AF37;
+}
+
+.dashboard-btn:hover{
+    background:#f4c542;
+    border-color:#f4c542;
+    transform:translateY(-2px);
+}
+
+
+/* ==========================================
+   REGISTER BUTTON
+========================================== */
+
+.logout-btn{
+    background:#D4AF37;
+    color:#111827;
+    border:2px solid #D4AF37;
+}
+
+.logout-btn:hover{
+    background:#f4c542;
+    border-color:#f4c542;
+    transform:translateY(-2px);
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media(max-width:992px){
+
+    .container{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:20px;
+    }
+
+    .nav-buttons{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+}
+
+@media(max-width:576px){
+
+    .logo a{
+        font-size:24px;
+    }
+
+    .nav-links{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .nav-buttons{
+        flex-direction:column;
+        width:100%;
+    }
+
+    .nav-btn{
+        width:220px;
+        text-align:center;
+    }
+
+}
+
+</style>
+
+
+<nav class="navbar">
+
+    <div class="container">
+
+        <!-- Logo -->
+
+        <div class="logo">
+            <a href="{% url 'home' %}">CareerBridge</a>
+        </div>
+
+        <!-- Navigation Links -->
+
+        <ul class="nav-links">
+
+            <li><a href="{% url 'home' %}">Home</a></li>
+
+            <li><a href="{% url 'about' %}">About</a></li>
+
+            <li><a href="{% url 'company_register' %}">
+                Register Company
+            </a></li>
+
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+
+        </ul>
+
+        <!-- Authentication Buttons -->
+
+       <div class="nav-buttons">
+
+    <a href="{% url 'login' %}" class="nav-btn dashboard-btn">
+        Student Login
+    </a>
+
+    <a href="{% url 'company_login' %}" class="nav-btn dashboard-btn">
+        Company Login
+    </a>
+
+    <a href="{% url 'student_register' %}" class="nav-btn logout-btn">
+        Register
+    </a>
+
+</div>
+
+</div>
+
+</nav>

@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+
+ body {
+        background:#0B0F19;
+        font-family: 'Poppins',sans-serif;
+    }
+
+.resume-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:80vh;
+}
+
+.resume-card{
+    width:500px;
+    background:#111827;
+    border:2px solid #D4AF37;
+    border-radius:20px;
+    padding:35px;
+    text-align:center;
+}
+
+.resume-card h2{
+    color:#D4AF37;
+    margin-bottom:20px;
+}
+
+.resume-upload-box{
+    border:2px dashed #D4AF37;
+    padding:30px;
+    border-radius:15px;
+    margin:20px 0;
+    background:#1A2440;
+}
+
+.resume-card input[type=file]{
+    width:100%;
+    color:white;
+}
+
+.resume-btn{
+    width:100%;
+    padding:14px;
+    background:#D4AF37;
+    color:black;
+    border:none;
+    border-radius:10px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.resume-btn:hover{
+    background:#f4c542;
+}
+
+</style>
+
+<div class="resume-container">
+
+    <div class="resume-card">
+
+        <h2>📄 Upload Resume</h2>
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="resume-upload-box">
+
+                <input type="file"
+                       name="resume"
+                       accept=".pdf"
+                       required>
+
+            </div>
+
+            <button type="submit"
+                    class="resume-btn">
+
+                Upload Resume
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

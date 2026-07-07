@@ -1,0 +1,144 @@
+
+<style>
+body{
+    font-family:'Poppins',sans-serif;
+    background:#0B0F19;
+    color:#F8FAFC;
+}
+
+.status-container{
+    width:90%;
+    margin:40px auto;
+}
+
+.status-title{
+    text-align:center;
+    color:#D4AF37;
+    margin-bottom:30px;
+    font-size:32px;
+}
+
+.status-table{
+    width:100%;
+    border-collapse:collapse;
+    background:#111827;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+.status-table th{
+    background:#D4AF37;
+    color:black;
+    padding:15px;
+    text-align:center;
+}
+
+.status-table td{
+    color:white;
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #2D3748;
+}
+
+.status-table tr:hover{
+    background:#1A2440;
+}
+
+/* Status Colors */
+
+.status-badge{
+    padding:8px 15px;
+    border-radius:20px;
+    font-weight:600;
+}
+
+.applied{
+    background:#3498db;
+    color:white;
+}
+
+.shortlisted{
+    background:#f39c12;
+    color:black;
+}
+
+.selected{
+    background:#27ae60;
+    color:white;
+}
+
+.rejected{
+    background:#e74c3c;
+    color:white;
+}
+
+/* Empty Message */
+
+.no-data{
+    text-align:center;
+    color:#D4AF37;
+    padding:30px;
+    font-size:20px;
+}
+
+</style>
+
+<div class="status-container">
+
+    <h2 class="status-title">
+        📊 Placement Status
+    </h2>
+
+    {% if applications %}
+
+    <table class="status-table">
+
+        <tr>
+            <th>Job Title</th>
+            <th>Company</th>
+            <th>Status</th>
+        </tr>
+
+        {% for app in applications %}
+
+        <tr>
+
+            <td>{{ app.job.job_title }}</td>
+
+            <td>{{ app.job.company_name }}</td>
+
+            <td>
+
+                <span class="status-badge
+                {% if app.status == 'Applied' %}
+                    applied
+                {% elif app.status == 'Shortlisted' %}
+                    shortlisted
+                {% elif app.status == 'Selected' %}
+                    selected
+                {% elif app.status == 'Rejected' %}
+                    rejected
+                {% endif %}">
+
+                    {{ app.status }}
+
+                </span>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <div class="no-data">
+        No Applications Found
+    </div>
+
+    {% endif %}
+
+</div>

@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+    body {
+        background:#0B0F19;
+        font-family: 'Poppins',sans-serif;
+    }
+
+.report-container{
+    width:90%;
+    margin:40px auto;
+}
+
+.report-title{
+    text-align:center;
+    color:#D4AF37;
+    margin-bottom:30px;
+}
+
+.report-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.report-card{
+    background:#111827;
+    border:1px solid #D4AF37;
+    border-radius:15px;
+    padding:25px;
+    text-align:center;
+}
+
+.report-card h3{
+    color:#D4AF37;
+}
+
+.report-card h1{
+    color:white;
+}
+
+</style>
+
+<div class="report-container">
+
+    <h2 class="report-title">
+        📈 Placement Reports
+    </h2>
+
+    <div class="report-grid">
+
+        <div class="report-card">
+            <h3>Students</h3>
+            <h1>{{ total_students }}</h1>
+        </div>
+
+        <div class="report-card">
+            <h3>Companies</h3>
+            <h1>{{ total_companies }}</h1>
+        </div>
+
+        <div class="report-card">
+            <h3>Jobs</h3>
+            <h1>{{ total_jobs }}</h1>
+        </div>
+
+        <div class="report-card">
+            <h3>Applications</h3>
+            <h1>{{ total_applications }}</h1>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

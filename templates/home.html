@@ -1,0 +1,427 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+
+/* ======================================================
+   HERO SECTION
+====================================================== */
+
+.hero{
+    height:90vh;
+    background:
+        linear-gradient(
+            rgba(11,18,32,0.8),
+            rgba(11,18,32,0.8)
+        ),
+        url("static/images/banner2.jpg");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero-content{
+    max-width:900px;
+}
+
+.hero-content h1{
+    color:#D4AF37;
+    font-size:55px;
+    margin-bottom:20px;
+    font-weight:700;
+}
+
+.hero-content p{
+    color:#fff;
+    font-size:20px;
+    line-height:1.8;
+    margin-bottom:35px;
+}
+
+.hero-buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.hero-btn{
+    text-decoration:none;
+    padding:15px 30px;
+    background:#D4AF37;
+    color:#111827;
+    border-radius:10px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.hero-btn:hover{
+    transform:translateY(-4px);
+    background:#f4c542;
+}
+
+.login-btn{
+    background:#f4c542;
+    color:#111827;
+}
+
+
+/* ======================================================
+   COMMON SECTION TITLE
+====================================================== */
+
+.section-title{
+    text-align:center;
+    color:#D4AF37;
+    font-size:38px;
+    margin-bottom:50px;
+    font-weight:700;
+}
+
+
+/* ======================================================
+   PLACEMENT STATISTICS SECTION
+====================================================== */
+
+.stats-section{
+    padding:80px 5%;
+    background:#0B1220;
+}
+
+.stats-container{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.stat-card{
+    background:#111827;
+    border-radius:20px;
+    padding:35px;
+    text-align:center;
+    border:1px solid rgba(212,175,55,.3);
+    box-shadow:0 8px 20px rgba(0,0,0,.3);
+    transition:.4s;
+}
+
+.stat-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 12px 30px rgba(212,175,55,.25);
+}
+
+.stat-card h1{
+    color:#D4AF37;
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.stat-card p{
+    color:#fff;
+    font-size:18px;
+}
+
+
+/* ======================================================
+   LATEST JOBS SECTION
+====================================================== */
+
+.jobs-section{
+    padding:80px 5%;
+    background:#111827;
+}
+
+.jobs-container{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+.job-card{
+    background:#111827;
+    padding:30px;
+    border-radius:20px;
+    border:1px solid rgba(212,175,55,.3);
+    text-align:center;
+    transition:.4s;
+}
+
+.job-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 12px 30px rgba(212,175,55,.25);
+}
+
+.job-tag{
+    background:#D4AF37;
+    color:#000;
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.job-card h3{
+    color:#D4AF37;
+    margin:20px 0 10px;
+    font-size:28px;
+}
+
+.job-card p{
+    color:#fff;
+    font-size:18px;
+}
+
+.job-card h4{
+    color:#4ADE80;
+    margin:15px 0;
+    font-size:22px;
+}
+
+.job-card button{
+    background:#D4AF37;
+    color:#000;
+    border:none;
+    padding:12px 28px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.job-card button:hover{
+    background:#f4c542;
+}
+
+
+/* ======================================================
+   TOP RECRUITERS SECTION
+====================================================== */
+
+.recruiters-section{
+    padding:80px 5%;
+    background:#0B1220;
+}
+
+.recruiters-container{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:20px;
+}
+
+.recruiter-card{
+    background:#111827;
+    height:150px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:20px;
+    color:#D4AF37;
+    font-size:22px;
+    font-weight:600;
+    border:1px solid rgba(212,175,55,.3);
+    transition:.4s;
+}
+
+.recruiter-card:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px rgba(212,175,55,.3);
+}
+
+
+/* ======================================================
+   RESPONSIVE DESIGN
+====================================================== */
+
+@media(max-width:992px){
+
+    .hero-content h1{
+        font-size:42px;
+    }
+
+    .stats-container{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .jobs-container{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .recruiters-container{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+}
+
+@media(max-width:768px){
+
+    .hero{
+        height:auto;
+        padding:100px 20px;
+    }
+
+    .hero-content h1{
+        font-size:34px;
+    }
+
+    .hero-content p{
+        font-size:17px;
+    }
+
+    .stats-container,
+    .jobs-container,
+    .recruiters-container{
+        grid-template-columns:1fr;
+    }
+
+    .section-title{
+        font-size:30px;
+    }
+
+}
+
+</style>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Bridge Between Students & Recruiters
+        </h1>
+
+        <p>
+            CareerBridge is a smart placement management platform
+            that connects students with top recruiters and helps
+            colleges manage placements efficiently.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{% url 'student_register' %}" class="hero-btn">
+                🎓 Register Student
+            </a>
+
+            <a href="{% url 'company_register' %}" class="hero-btn">
+                🏢 Register Company
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<section class="stats-section">
+
+    <h2 class="section-title">Placement Statistics</h2>
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h1>500+</h1>
+            <p>Students Registered</p>
+        </div>
+
+        <div class="stat-card">
+            <h1>100+</h1>
+            <p>Companies</p>
+        </div>
+
+        <div class="stat-card">
+            <h1>300+</h1>
+            <p>Placements</p>
+        </div>
+
+        <div class="stat-card">
+            <h1>50+</h1>
+            <p>Active Jobs</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LATEST JOBS -->
+
+<section class="jobs-section">
+
+    <h2 class="section-title">Latest Opportunities</h2>
+
+    <div class="jobs-container">
+
+        <div class="job-card">
+
+            <span class="job-tag">Hiring Now</span>
+
+            <h3>TCS</h3>
+
+            <p>Software Developer</p>
+
+            <h4>₹4.5 LPA</h4>
+
+            <button>Apply Now</button>
+
+        </div>
+
+        <div class="job-card">
+
+            <span class="job-tag">Freshers</span>
+
+            <h3>Infosys</h3>
+
+            <p>System Engineer</p>
+
+            <h4>₹5 LPA</h4>
+
+            <button>Apply Now</button>
+
+        </div>
+
+        <div class="job-card">
+
+            <span class="job-tag">Internship</span>
+
+            <h3>Wipro</h3>
+
+            <p>Graduate Trainee</p>
+
+            <h4>₹4.2 LPA</h4>
+
+            <button>Apply Now</button>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- TOP RECRUITERS -->
+
+<section class="recruiters-section">
+
+    <h2 class="section-title">
+        Top Recruiters
+    </h2>
+
+    <div class="recruiters-container">
+
+        <div class="recruiter-card">TCS</div>
+
+        <div class="recruiter-card">Infosys</div>
+
+        <div class="recruiter-card">Wipro</div>
+
+        <div class="recruiter-card">Accenture</div>
+
+        <div class="recruiter-card">Capgemini</div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,180 @@
+<style>
+    /* Common Page Container */
+body{
+    font-family:'Poppins',sans-serif;
+    background:#0B0F19;
+    color:#F8FAFC;
+}
+
+.page-container{
+    width:90%;
+    margin:40px auto;
+}
+
+/* Page Heading */
+
+.page-title{
+    text-align:center;
+    color:#D4AF37;
+    margin-bottom:30px;
+    font-size:32px;
+    
+}
+
+/* Table Design */
+
+.custom-table{
+    width:100%;
+    border-collapse:collapse;
+    background:#111827;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.custom-table th{
+    background:#D4AF37;
+    color:black;
+    padding:15px;
+    text-align:center;
+}
+
+.custom-table td{
+    color:white;
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #2D3748;
+}
+
+.custom-table tr:hover{
+    background:#1A2440;
+}
+
+/* Action Buttons */
+
+.action-btn{
+    display:inline-block;
+    padding:8px 15px;
+    margin:3px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* Shortlist */
+
+.shortlist-btn{
+    background:#3498db;
+    color:white;
+}
+
+/* Select */
+
+.select-btn{
+    background:#27ae60;
+    color:white;
+}
+
+/* Reject */
+
+.reject-btn{
+    background:#e74c3c;
+    color:white;
+}
+
+/* Edit */
+
+.edit-btn{
+    background:#f39c12;
+    color:black;
+}
+
+/* Delete */
+
+.delete-btn{
+    background:#e74c3c;
+    color:white;
+}
+
+/* Status Badges */
+
+.status{
+    padding:8px 15px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+.applied{
+    background:#3498db;
+    color:white;
+}
+
+.shortlisted{
+    background:#f39c12;
+    color:black;
+}
+
+.selected{
+    background:#27ae60;
+    color:white;
+}
+
+.rejected{
+    background:#e74c3c;
+    color:white;
+}
+    
+</style>
+<div class="page-container">
+
+    <h2 class="page-title">
+        Applicants
+    </h2>
+
+    <table class="custom-table">
+
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Job</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for app in applications %}
+
+        <tr>
+
+            <td>{{ app.student_name }}</td>
+
+            <td>{{ app.student_email }}</td>
+
+            <td>{{ app.job.job_title }}</td>
+
+            <td>{{ app.status }}</td>
+
+            <td>
+
+                <a href="{% url 'shortlist_student' app.id %}"
+                   class="action-btn shortlist-btn">
+                    Shortlist
+                </a>
+
+                <a href="{% url 'select_student' app.id %}"
+                   class="action-btn select-btn">
+                    Select
+                </a>
+
+                <a href="{% url 'reject_student' app.id %}"
+                   class="action-btn reject-btn">
+                    Reject
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
